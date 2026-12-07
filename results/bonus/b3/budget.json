@@ -1,0 +1,238 @@
+{
+  "target_shapes": {
+    "model.layers.0.self_attn.q_proj": [
+      2048,
+      1024
+    ],
+    "model.layers.0.self_attn.v_proj": [
+      1024,
+      1024
+    ],
+    "model.layers.1.self_attn.q_proj": [
+      2048,
+      1024
+    ],
+    "model.layers.1.self_attn.v_proj": [
+      1024,
+      1024
+    ],
+    "model.layers.2.self_attn.q_proj": [
+      2048,
+      1024
+    ],
+    "model.layers.2.self_attn.v_proj": [
+      1024,
+      1024
+    ],
+    "model.layers.3.self_attn.q_proj": [
+      2048,
+      1024
+    ],
+    "model.layers.3.self_attn.v_proj": [
+      1024,
+      1024
+    ],
+    "model.layers.4.self_attn.q_proj": [
+      2048,
+      1024
+    ],
+    "model.layers.4.self_attn.v_proj": [
+      1024,
+      1024
+    ],
+    "model.layers.5.self_attn.q_proj": [
+      2048,
+      1024
+    ],
+    "model.layers.5.self_attn.v_proj": [
+      1024,
+      1024
+    ],
+    "model.layers.6.self_attn.q_proj": [
+      2048,
+      1024
+    ],
+    "model.layers.6.self_attn.v_proj": [
+      1024,
+      1024
+    ],
+    "model.layers.7.self_attn.q_proj": [
+      2048,
+      1024
+    ],
+    "model.layers.7.self_attn.v_proj": [
+      1024,
+      1024
+    ],
+    "model.layers.8.self_attn.q_proj": [
+      2048,
+      1024
+    ],
+    "model.layers.8.self_attn.v_proj": [
+      1024,
+      1024
+    ],
+    "model.layers.9.self_attn.q_proj": [
+      2048,
+      1024
+    ],
+    "model.layers.9.self_attn.v_proj": [
+      1024,
+      1024
+    ],
+    "model.layers.10.self_attn.q_proj": [
+      2048,
+      1024
+    ],
+    "model.layers.10.self_attn.v_proj": [
+      1024,
+      1024
+    ],
+    "model.layers.11.self_attn.q_proj": [
+      2048,
+      1024
+    ],
+    "model.layers.11.self_attn.v_proj": [
+      1024,
+      1024
+    ],
+    "model.layers.12.self_attn.q_proj": [
+      2048,
+      1024
+    ],
+    "model.layers.12.self_attn.v_proj": [
+      1024,
+      1024
+    ],
+    "model.layers.13.self_attn.q_proj": [
+      2048,
+      1024
+    ],
+    "model.layers.13.self_attn.v_proj": [
+      1024,
+      1024
+    ],
+    "model.layers.14.self_attn.q_proj": [
+      2048,
+      1024
+    ],
+    "model.layers.14.self_attn.v_proj": [
+      1024,
+      1024
+    ],
+    "model.layers.15.self_attn.q_proj": [
+      2048,
+      1024
+    ],
+    "model.layers.15.self_attn.v_proj": [
+      1024,
+      1024
+    ],
+    "model.layers.16.self_attn.q_proj": [
+      2048,
+      1024
+    ],
+    "model.layers.16.self_attn.v_proj": [
+      1024,
+      1024
+    ],
+    "model.layers.17.self_attn.q_proj": [
+      2048,
+      1024
+    ],
+    "model.layers.17.self_attn.v_proj": [
+      1024,
+      1024
+    ],
+    "model.layers.18.self_attn.q_proj": [
+      2048,
+      1024
+    ],
+    "model.layers.18.self_attn.v_proj": [
+      1024,
+      1024
+    ],
+    "model.layers.19.self_attn.q_proj": [
+      2048,
+      1024
+    ],
+    "model.layers.19.self_attn.v_proj": [
+      1024,
+      1024
+    ],
+    "model.layers.20.self_attn.q_proj": [
+      2048,
+      1024
+    ],
+    "model.layers.20.self_attn.v_proj": [
+      1024,
+      1024
+    ],
+    "model.layers.21.self_attn.q_proj": [
+      2048,
+      1024
+    ],
+    "model.layers.21.self_attn.v_proj": [
+      1024,
+      1024
+    ],
+    "model.layers.22.self_attn.q_proj": [
+      2048,
+      1024
+    ],
+    "model.layers.22.self_attn.v_proj": [
+      1024,
+      1024
+    ],
+    "model.layers.23.self_attn.q_proj": [
+      2048,
+      1024
+    ],
+    "model.layers.23.self_attn.v_proj": [
+      1024,
+      1024
+    ],
+    "model.layers.24.self_attn.q_proj": [
+      2048,
+      1024
+    ],
+    "model.layers.24.self_attn.v_proj": [
+      1024,
+      1024
+    ],
+    "model.layers.25.self_attn.q_proj": [
+      2048,
+      1024
+    ],
+    "model.layers.25.self_attn.v_proj": [
+      1024,
+      1024
+    ],
+    "model.layers.26.self_attn.q_proj": [
+      2048,
+      1024
+    ],
+    "model.layers.26.self_attn.v_proj": [
+      1024,
+      1024
+    ],
+    "model.layers.27.self_attn.q_proj": [
+      2048,
+      1024
+    ],
+    "model.layers.27.self_attn.v_proj": [
+      1024,
+      1024
+    ]
+  },
+  "parameters_per_rank": 143360,
+  "rank": 70,
+  "alpha": 140,
+  "attention_params": 10035200,
+  "all_linear_params": 10092544,
+  "delta_percent": -0.5681818181818232,
+  "attention_pass_k": 1.0,
+  "all_linear_pass_k": 0.95,
+  "attention_tokens_per_solved": 3052,
+  "all_linear_tokens_per_solved": 3025
+}

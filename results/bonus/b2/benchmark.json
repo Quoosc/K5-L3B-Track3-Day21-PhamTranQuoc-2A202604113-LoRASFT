@@ -1,0 +1,37 @@
+{
+  "ids": [
+    "ord-0042",
+    "ord-0107",
+    "ord-0176",
+    "ord-0238",
+    "ord-0162",
+    "ord-0072",
+    "ord-0122",
+    "ord-0215",
+    "ord-0055",
+    "ord-0202",
+    "ord-0121",
+    "ord-0206",
+    "ord-0131",
+    "ord-0046",
+    "ord-0129",
+    "ord-0135",
+    "ord-0060",
+    "ord-0201",
+    "ord-0000",
+    "ord-0003"
+  ],
+  "seed": 21,
+  "scorer": "json",
+  "pass_threshold": 1.0,
+  "generator_sha256": "60f4004f48704e765381599c40771254256b92c06b5c5e067e686374054c4879",
+  "data_sha256": "f9d3c389898c8d63adceb1425c2c5f66591b173898398cb749b7a3f813399e19",
+  "overlap": {
+    "items": 20,
+    "exact": 0,
+    "near": 0,
+    "same_group": 0,
+    "examples": []
+  },
+  "group": "C dùng mẫu câu và sản phẩm. LogiX dùng task ID và kiểm cả trùng prompt bằng chuẩn hoá và cụm 8 từ."
+}

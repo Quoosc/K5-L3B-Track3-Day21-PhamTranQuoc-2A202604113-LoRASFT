@@ -1,0 +1,196 @@
+{
+  "config": {
+    "model_id": "Qwen/Qwen3-0.6B",
+    "contracts": [
+      "tool",
+      "sql"
+    ],
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules": "all-linear",
+    "lr": 0.0002,
+    "epochs": 1.0,
+    "effective_batch": 8,
+    "batch_size": 4,
+    "max_length": 1536,
+    "warmup_steps": 10,
+    "seed": 21,
+    "max_rows": null,
+    "out": "adapters/bonus/dual",
+    "data": null,
+    "mask": "last"
+  },
+  "device": {
+    "device": "cuda",
+    "precision": "bf16",
+    "note": "NVIDIA GeForce RTX 3060 Laptop GPU: Ampere+ → bf16"
+  },
+  "dataset": {
+    "read": 1058,
+    "after_verdict_filter": 782,
+    "after_dedupe": 727,
+    "rows": 1407,
+    "tokens": 1224073,
+    "supervised_tokens": 46029,
+    "supervised_share": 0.0376
+  },
+  "trainable_params": 10092544,
+  "total_params": 606142464,
+  "steps": 176,
+  "wall_s": 1807.7,
+  "loss_log": [
+    {
+      "step": 5,
+      "loss": 0.8185
+    },
+    {
+      "step": 10,
+      "loss": 0.4275
+    },
+    {
+      "step": 15,
+      "loss": 0.1702
+    },
+    {
+      "step": 20,
+      "loss": 0.2882
+    },
+    {
+      "step": 25,
+      "loss": 0.1745
+    },
+    {
+      "step": 30,
+      "loss": 0.086
+    },
+    {
+      "step": 35,
+      "loss": 0.0597
+    },
+    {
+      "step": 40,
+      "loss": 0.0565
+    },
+    {
+      "step": 45,
+      "loss": 0.037
+    },
+    {
+      "step": 50,
+      "loss": 0.0195
+    },
+    {
+      "step": 55,
+      "loss": 0.0297
+    },
+    {
+      "step": 60,
+      "loss": 0.0414
+    },
+    {
+      "step": 65,
+      "loss": 0.0115
+    },
+    {
+      "step": 70,
+      "loss": 0.0052
+    },
+    {
+      "step": 75,
+      "loss": 0.0196
+    },
+    {
+      "step": 80,
+      "loss": 0.0097
+    },
+    {
+      "step": 85,
+      "loss": 0.0284
+    },
+    {
+      "step": 90,
+      "loss": 0.0178
+    },
+    {
+      "step": 95,
+      "loss": 0.0048
+    },
+    {
+      "step": 100,
+      "loss": 0.0149
+    },
+    {
+      "step": 105,
+      "loss": 0.0119
+    },
+    {
+      "step": 110,
+      "loss": 0.0045
+    },
+    {
+      "step": 115,
+      "loss": 0.0027
+    },
+    {
+      "step": 120,
+      "loss": 0.0063
+    },
+    {
+      "step": 125,
+      "loss": 0.004
+    },
+    {
+      "step": 130,
+      "loss": 0.0017
+    },
+    {
+      "step": 135,
+      "loss": 0.0046
+    },
+    {
+      "step": 140,
+      "loss": 0.0013
+    },
+    {
+      "step": 145,
+      "loss": 0.002
+    },
+    {
+      "step": 150,
+      "loss": 0.0033
+    },
+    {
+      "step": 155,
+      "loss": 0.0067
+    },
+    {
+      "step": 160,
+      "loss": 0.0089
+    },
+    {
+      "step": 165,
+      "loss": 0.0096
+    },
+    {
+      "step": 170,
+      "loss": 0.0024
+    },
+    {
+      "step": 175,
+      "loss": 0.0011
+    }
+  ],
+  "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "batch_size": 4,
+  "gradient_accumulation_steps": 2,
+  "supervised_logits_only": true,
+  "runtime": {
+    "python": "3.12.10",
+    "cuda": "12.8",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.26.0",
+    "peft": "0.22.0",
+    "accelerate": "1.16.0"
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "runs": {
+    "base-tool-zero": {
+      "pass1": 0.2167,
+      "pass_k": 0.2,
+      "tokens_per_solved": 7953,
+      "trials": 60,
+      "solved": 13,
+      "tokens": 103390
+    },
+    "base-tool-few": {
+      "pass1": 0.3667,
+      "pass_k": 0.35,
+      "tokens_per_solved": 10776,
+      "trials": 60,
+      "solved": 22,
+      "tokens": 237065
+    },
+    "base-sql-few": {
+      "pass1": 0.2833,
+      "pass_k": 0.15,
+      "tokens_per_solved": 1785,
+      "trials": 60,
+      "solved": 17,
+      "tokens": 30344
+    },
+    "adapted-tool-zero": {
+      "pass1": 0.9667,
+      "pass_k": 0.95,
+      "tokens_per_solved": 3025,
+      "trials": 60,
+      "solved": 58,
+      "tokens": 175443
+    },
+    "adapted-sql-few": {
+      "pass1": 0.45,
+      "pass_k": 0.45,
+      "tokens_per_solved": 1134,
+      "trials": 60,
+      "solved": 27,
+      "tokens": 30619
+    }
+  },
+  "compare": {
+    "trained_contract": "tool",
+    "best_base_prompt": "few",
+    "k": 3,
+    "pass_k": {
+      "base_best": 0.35,
+      "adapted": 0.95
+    },
+    "tokens_per_solved": {
+      "base_best": 10776,
+      "adapted": 3025
+    },
+    "regression": {
+      "contract": "sql",
+      "base": 0.15,
+      "adapted": 0.45,
+      "delta": 0.3
+    }
+  },
+  "export": {
+    "task_ids": [
+      "A-0019",
+      "A-0021",
+      "A-0022",
+      "A-0035",
+      "A-0036",
+      "A-0044",
+      "A-0049",
+      "A-0053",
+      "A-0056",
+      "A-0057",
+      "A-0058",
+      "A-0065",
+      "A-0067",
+      "A-0075",
+      "A-0078",
+      "A-0079",
+      "A-0080",
+      "A-0082",
+      "A-0084",
+      "A-0087"
+    ],
+    "hf": {
+      "pass1": 0.9667,
+      "pass_k": 0.95,
+      "tokens_per_solved": 3025,
+      "trials": 60,
+      "solved": 58,
+      "tokens": 175443
+    },
+    "gguf": {
+      "n21-f16.gguf": {
+        "pass1": 1.0,
+        "pass_k": 1.0,
+        "tokens_per_solved": 3052,
+        "trials": 60,
+        "solved": 60,
+        "tokens": 183138
+      },
+      "n21-Q8_0.gguf": {
+        "pass1": 1.0,
+        "pass_k": 1.0,
+        "tokens_per_solved": 3052,
+        "trials": 60,
+        "solved": 60,
+        "tokens": 183138
+      },
+      "n21-Q4_K_M.gguf": {
+        "pass1": 1.0,
+        "pass_k": 1.0,
+        "tokens_per_solved": 3053,
+        "trials": 60,
+        "solved": 60,
+        "tokens": 183154
+      }
+    }
+  },
+  "bonus": {
+    "b2": {
+      "dual": {
+        "tool": {
+          "pass1": 1.0,
+          "pass_k": 1.0,
+          "tokens_per_solved": 3052,
+          "trials": 60,
+          "solved": 60,
+          "tokens": 183102
+        },
+        "sql": {
+          "pass1": 0.8333,
+          "pass_k": 0.8,
+          "tokens_per_solved": 610,
+          "trials": 60,
+          "solved": 50,
+          "tokens": 30516
+        }
+      },
+      "orders": {
+        "base": {
+          "pass1": 0.2,
+          "pass_k": 0.05,
+          "tokens_per_solved": 637,
+          "trials": 60,
+          "solved": 12,
+          "tokens": 7646
+        },
+        "dual": {
+          "pass1": 0.1167,
+          "pass_k": 0.05,
+          "tokens_per_solved": 1065,
+          "trials": 60,
+          "solved": 7,
+          "tokens": 7457
+        },
+        "delta": 0.0
+      }
+    },
+    "b3": {
+      "pass1": 1.0,
+      "pass_k": 1.0,
+      "tokens_per_solved": 3052,
+      "trials": 60,
+      "solved": 60,
+      "tokens": 183132
+    },
+    "b4": {
+      "file": "n21-Q4_K_M.gguf",
+      "sha256": "47c31cef5b23991cbfbac2d1a3912a0e60490f381577fe54c3307ee2ed11cef9",
+      "llama_tag": "b12977",
+      "with_template_kwargs": {
+        "pass1": 1.0,
+        "pass_k": 1.0,
+        "tokens_per_solved": 3053,
+        "trials": 60,
+        "solved": 60,
+        "tokens": 183154,
+        "format": 1.0,
+        "template_kwargs_sent": true
+      },
+      "without_template_kwargs": {
+        "pass1": 0.2667,
+        "pass_k": 0.2,
+        "tokens_per_solved": 9947,
+        "trials": 60,
+        "solved": 16,
+        "tokens": 159149,
+        "format": 0.8929,
+        "template_kwargs_sent": false
+      },
+      "delta": -0.8
+    }
+  }
+}

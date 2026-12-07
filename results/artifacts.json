@@ -15,15 +15,65 @@
   "gguf_files": {
     "n21-f16.gguf": {
       "size_mb": 1198.2,
-      "sha256": "891bffa441747f8907a66abea09600ef9d0383e7cd607a1b47bc00e77cd1cab9"
+      "sha256": "891bffa441747f8907a66abea09600ef9d0383e7cd607a1b47bc00e77cd1cab9",
+      "template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
     },
     "n21-Q8_0.gguf": {
       "size_mb": 639.4,
-      "sha256": "4debfae3473244592e6f9a8a497769bfe5851c055472f3ccb98ff4e7161e7d4f"
+      "sha256": "4debfae3473244592e6f9a8a497769bfe5851c055472f3ccb98ff4e7161e7d4f",
+      "template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
     },
     "n21-Q4_K_M.gguf": {
       "size_mb": 396.7,
-      "sha256": "47c31cef5b23991cbfbac2d1a3912a0e60490f381577fe54c3307ee2ed11cef9"
+      "sha256": "47c31cef5b23991cbfbac2d1a3912a0e60490f381577fe54c3307ee2ed11cef9",
+      "template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+    }
+  },
+  "drive_anonymous_checks": {
+    "n21-lora.zip": {
+      "id": "1pDub11XEczMpPIpHtbCqwZ0VnQQ8PHz8",
+      "sha256_members": {
+        "adapter_config.json": "1b381425388f696dffa4ca6b82e72336c6f4e33ad53608574efe36dc4d25e40f",
+        "adapter_model.safetensors": "2e90944e4995b6708eac062f9c18ee5030b87b89161774b41d92cf23ee0c9eab"
+      },
+      "downloaded_bytes": 51851731
+    },
+    "n21-f16.gguf": {
+      "id": "12w9r-0ELAyJ9EZePTkJZuskj9dIDwaS_",
+      "sha256": "891bffa441747f8907a66abea09600ef9d0383e7cd607a1b47bc00e77cd1cab9",
+      "downloaded_bytes": 1198182240
+    },
+    "n21-Q4_K_M.gguf": {
+      "id": "1dyPaRWaAVQPHezJ28F9vInlVzGOvwcYt",
+      "sha256": "47c31cef5b23991cbfbac2d1a3912a0e60490f381577fe54c3307ee2ed11cef9",
+      "downloaded_bytes": 396704608
+    },
+    "n21-Q8_0.gguf": {
+      "id": "1TAqeOa3aNjrKcTs6Irw5yysOtZaBl9aC",
+      "sha256": "4debfae3473244592e6f9a8a497769bfe5851c055472f3ccb98ff4e7161e7d4f",
+      "downloaded_bytes": 639446880
+    }
+  },
+  "bonus_adapters": {
+    "dual": {
+      "adapters/bonus/dual/adapter_config.json": {
+        "size_bytes": 1246,
+        "sha256": "5960e571650c7621c21fed5c247a3732b35e8107c7c8d9a632e2f8d1bde7a64d"
+      },
+      "adapters/bonus/dual/adapter_model.safetensors": {
+        "size_bytes": 40422168,
+        "sha256": "cf9dfe441d50556113e1159e81bc178981c273919cf740c57b693651fc580357"
+      }
+    },
+    "attention": {
+      "adapters/bonus/attention/adapter_config.json": {
+        "size_bytes": 1165,
+        "sha256": "e68f9c27c737fa3dd2818d5aba126a7e452cb7550493d6316051deb37530c3f5"
+      },
+      "adapters/bonus/attention/adapter_model.safetensors": {
+        "size_bytes": 40155856,
+        "sha256": "13e4ebfe9f513bbbb6f049fa3dc4f1f3a6de69ed17cce940a35981afe3e39827"
+      }
     }
   }
 }

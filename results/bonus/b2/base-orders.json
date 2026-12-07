@@ -1,0 +1,609 @@
+{
+  "contract": "custom",
+  "bench": "examples/free/orders.jsonl",
+  "mode": "zero",
+  "model": "Qwen/Qwen3-0.6B",
+  "backend": "hf",
+  "label": "live",
+  "k": 3,
+  "temperature": 0.7,
+  "n_tasks": 20,
+  "task_ids": [
+    "ord-0000",
+    "ord-0003",
+    "ord-0042",
+    "ord-0046",
+    "ord-0055",
+    "ord-0060",
+    "ord-0072",
+    "ord-0107",
+    "ord-0121",
+    "ord-0122",
+    "ord-0129",
+    "ord-0131",
+    "ord-0135",
+    "ord-0162",
+    "ord-0176",
+    "ord-0201",
+    "ord-0202",
+    "ord-0206",
+    "ord-0215",
+    "ord-0238"
+  ],
+  "pass1": 0.2,
+  "pass_k": 0.05,
+  "mean_score": 0.2,
+  "format": null,
+  "prompt_tokens_per_call": 83,
+  "tokens_per_solved": 637,
+  "wall_s": 24.6,
+  "per_task": {
+    "ord-0042": 0,
+    "ord-0107": 0,
+    "ord-0176": 2,
+    "ord-0238": 1,
+    "ord-0162": 0,
+    "ord-0072": 0,
+    "ord-0122": 0,
+    "ord-0215": 3,
+    "ord-0055": 0,
+    "ord-0202": 2,
+    "ord-0121": 0,
+    "ord-0206": 0,
+    "ord-0131": 0,
+    "ord-0046": 2,
+    "ord-0129": 0,
+    "ord-0135": 2,
+    "ord-0060": 0,
+    "ord-0201": 0,
+    "ord-0000": 0,
+    "ord-0003": 0
+  },
+  "n_shots": 0,
+  "trials": [
+    {
+      "task_id": "ord-0042",
+      "trial": 0,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 84,
+      "completion_tokens": 42,
+      "answer": "```json\n{\"san_pham\": \"tai nghe\", \"so_luong\": 2, \"tinh\": \"thuế\", \"giao_nhanh\": true}\n```"
+    },
+    {
+      "task_id": "ord-0042",
+      "trial": 1,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 84,
+      "completion_tokens": 47,
+      "answer": "```json\n{\n  \"san_pham\": \"tai nghe\",\n  \"so_luong\": 2,\n  \"tinh\": \"hàng\",\n  \"giao_nhanh\": true\n}\n```"
+    },
+    {
+      "task_id": "ord-0042",
+      "trial": 2,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 84,
+      "completion_tokens": 47,
+      "answer": "```json\n{\n  \"san_pham\": \"tai nghe\",\n  \"so_luong\": 2,\n  \"tinh\": \"hàng\",\n  \"giao_nhanh\": false\n}\n```"
+    },
+    {
+      "task_id": "ord-0107",
+      "trial": 0,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 89,
+      "completion_tokens": 52,
+      "answer": "```json\n{\n  \"san_pham\": \"5 nồi chiên màu bất kỳ\",\n  \"so_luong\": 5,\n  \"tinh\": \"bất kỳ\",\n  \"giao_nhanh\": true\n}\n```"
+    },
+    {
+      "task_id": "ord-0107",
+      "trial": 1,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 89,
+      "completion_tokens": 45,
+      "answer": "```json\n{\n  \"san_pham\": \"5\",\n  \"so_luong\": 5,\n  \"tinh\": \"bất kỳ\",\n  \"giao_nhanh\": true\n}\n```"
+    },
+    {
+      "task_id": "ord-0107",
+      "trial": 2,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 89,
+      "completion_tokens": 45,
+      "answer": "```json\n{\n  \"san_pham\": \"5\",\n  \"so_luong\": 5,\n  \"tinh\": \"bất kỳ\",\n  \"giao_nhanh\": true\n}\n```"
+    },
+    {
+      "task_id": "ord-0176",
+      "trial": 0,
+      "score": 1.0,
+      "ok": true,
+      "prompt_tokens": 81,
+      "completion_tokens": 49,
+      "answer": "```json\n{\n  \"san_pham\": \"tai nghe\",\n  \"so_luong\": 4,\n  \"tinh\": \"cần thơ\",\n  \"giao_nhanh\": false\n}\n```"
+    },
+    {
+      "task_id": "ord-0176",
+      "trial": 1,
+      "score": 1.0,
+      "ok": true,
+      "prompt_tokens": 81,
+      "completion_tokens": 43,
+      "answer": "```json\n{\"san_pham\": \"tai nghe\", \"so_luong\": 4, \"tinh\": \"cần thơ\", \"giao_nhanh\": false}\n```"
+    },
+    {
+      "task_id": "ord-0176",
+      "trial": 2,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 81,
+      "completion_tokens": 42,
+      "answer": "```json\n{\"san_pham\": \"tai nghe\", \"so_luong\": 4, \"tinh\": \"người dùng\", \"giao_nhanh\": true}\n```"
+    },
+    {
+      "task_id": "ord-0238",
+      "trial": 0,
+      "score": 1.0,
+      "ok": true,
+      "prompt_tokens": 82,
+      "completion_tokens": 48,
+      "answer": "```json\n{\n  \"san_pham\": \"nồi chiên\",\n  \"so_luong\": 2,\n  \"tinh\": \"Hải Phòng\",\n  \"giao_nhanh\": true\n}\n```"
+    },
+    {
+      "task_id": "ord-0238",
+      "trial": 1,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 82,
+      "completion_tokens": 42,
+      "answer": "```json\n{\"san_pham\": \"hai nồi chiên\", \"so_luong\": 2, \"tinh\": \"chiên\", \"giao_nhanh\": true}\n```"
+    },
+    {
+      "task_id": "ord-0238",
+      "trial": 2,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 82,
+      "completion_tokens": 47,
+      "answer": "```json\n{\n  \"san_pham\": \"nồi chiên\",\n  \"so_luong\": 2,\n  \"tinh\": \"chiên\",\n  \"giao_nhanh\": true\n}\n```"
+    },
+    {
+      "task_id": "ord-0162",
+      "trial": 0,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 86,
+      "completion_tokens": 45,
+      "answer": "```json\n{\"san_pham\": \"tai nghe xba\", \"so_luong\": 1, \"tinh\": \"giảm giá\", \"giao_nhanh\": true}\n```"
+    },
+    {
+      "task_id": "ord-0162",
+      "trial": 1,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 86,
+      "completion_tokens": 47,
+      "answer": "```json\n{\"san_pham\": \"tai nghe xba\", \"so_luong\": 1, \"tinh\": \"giao Nha Trang\", \"giao_nhanh\": true}\n```"
+    },
+    {
+      "task_id": "ord-0162",
+      "trial": 2,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 86,
+      "completion_tokens": 46,
+      "answer": "```json\n{\"san_pham\": \"tai nghe xba\", \"so_luong\": 1, \"tinh\": \"giao_nhanh\", \"giao_nhanh\": true}\n```"
+    },
+    {
+      "task_id": "ord-0072",
+      "trial": 0,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 83,
+      "completion_tokens": 48,
+      "answer": "```json\n{\n  \"san_pham\": \"giày chạy x3\",\n  \"so_luong\": 1,\n  \"tinh\": \"x3\",\n  \"giao_nhanh\": false\n}\n```"
+    },
+    {
+      "task_id": "ord-0072",
+      "trial": 1,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 83,
+      "completion_tokens": 42,
+      "answer": "```json\n{\"san_pham\": \"giày chạy x3\", \"so_luong\": 1, \"tinh\": \"x3\", \"giao_nhanh\": false}\n```"
+    },
+    {
+      "task_id": "ord-0072",
+      "trial": 2,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 83,
+      "completion_tokens": 50,
+      "answer": "```json\n{\n  \"san_pham\": \"giày chạy x3\",\n  \"so_luong\": 1,\n  \"tinh\": \"Đà Lạt\",\n  \"giao_nhanh\": false\n}\n```"
+    },
+    {
+      "task_id": "ord-0122",
+      "trial": 0,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 83,
+      "completion_tokens": 43,
+      "answer": "```json\n{\"san_pham\": \"nồi chiên xnăm\", \"so_luong\": 1, \"tinh\": \"chiên\", \"giao_nhanh\": false}\n```"
+    },
+    {
+      "task_id": "ord-0122",
+      "trial": 1,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 83,
+      "completion_tokens": 46,
+      "answer": "```json\n{\"san_pham\": \"nồi chiên xnăm\", \"so_luong\": 1, \"tinh\": \"giao_nhanh\", \"giao_nhanh\": true}\n```"
+    },
+    {
+      "task_id": "ord-0122",
+      "trial": 2,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 83,
+      "completion_tokens": 43,
+      "answer": "```json\n{\"san_pham\": \"nồi chiên xnăm\", \"so_luong\": 1, \"tinh\": \"chính\", \"giao_nhanh\": false}\n```"
+    },
+    {
+      "task_id": "ord-0215",
+      "trial": 0,
+      "score": 1.0,
+      "ok": true,
+      "prompt_tokens": 84,
+      "completion_tokens": 42,
+      "answer": "```json\n{\"san_pham\": \"tai nghe\", \"so_luong\": 4, \"tinh\": \"đà Nẵng\", \"giao_nhanh\": true}\n```"
+    },
+    {
+      "task_id": "ord-0215",
+      "trial": 1,
+      "score": 1.0,
+      "ok": true,
+      "prompt_tokens": 84,
+      "completion_tokens": 48,
+      "answer": "```json\n{\n  \"san_pham\": \"tai nghe\",\n  \"so_luong\": 4,\n  \"tinh\": \"đà Nẵng\",\n  \"giao_nhanh\": true\n}\n```"
+    },
+    {
+      "task_id": "ord-0215",
+      "trial": 2,
+      "score": 1.0,
+      "ok": true,
+      "prompt_tokens": 84,
+      "completion_tokens": 42,
+      "answer": "```json\n{\"san_pham\": \"tai nghe\", \"so_luong\": 4, \"tinh\": \"đà Nẵng\", \"giao_nhanh\": true}\n```"
+    },
+    {
+      "task_id": "ord-0055",
+      "trial": 0,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 83,
+      "completion_tokens": 47,
+      "answer": "```json\n{\n  \"san_pham\": \"tai nghe\",\n  \"so_luong\": 4,\n  \"tinh\": \"hàng\",\n  \"giao_nhanh\": false\n}\n```"
+    },
+    {
+      "task_id": "ord-0055",
+      "trial": 1,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 83,
+      "completion_tokens": 48,
+      "answer": "```json\n{\n  \"san_pham\": \"tai nghe\",\n  \"so_luong\": 4,\n  \"tinh\": \"người dùng\",\n  \"giao_nhanh\": false\n}\n```"
+    },
+    {
+      "task_id": "ord-0055",
+      "trial": 2,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 83,
+      "completion_tokens": 41,
+      "answer": "```json\n{\"san_pham\": \"tai nghe\", \"so_luong\": 4, \"tinh\": \"Hàng\", \"giao_nhanh\": false}\n```"
+    },
+    {
+      "task_id": "ord-0202",
+      "trial": 0,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 81,
+      "completion_tokens": 48,
+      "answer": "```json\n{\n  \"san_pham\": \"tai nghe\",\n  \"so_luong\": 1,\n  \"tinh\": \"Hà Nội\",\n  \"giao_nhanh\": true\n}\n```"
+    },
+    {
+      "task_id": "ord-0202",
+      "trial": 1,
+      "score": 1.0,
+      "ok": true,
+      "prompt_tokens": 81,
+      "completion_tokens": 42,
+      "answer": "```json\n{\"san_pham\": \"tai nghe\", \"so_luong\": 1, \"tinh\": \"hà Nội\", \"giao_nhanh\": false}\n```"
+    },
+    {
+      "task_id": "ord-0202",
+      "trial": 2,
+      "score": 1.0,
+      "ok": true,
+      "prompt_tokens": 81,
+      "completion_tokens": 42,
+      "answer": "```json\n{\"san_pham\": \"tai nghe\", \"so_luong\": 1, \"tinh\": \"Hà Nội\", \"giao_nhanh\": false}\n```"
+    },
+    {
+      "task_id": "ord-0121",
+      "trial": 0,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 83,
+      "completion_tokens": 45,
+      "answer": "```json\n{\n  \"san_pham\": \"2\",\n  \"so_luong\": 2,\n  \"tinh\": \"Giữ nhiệt\",\n  \"giao_nhanh\": true\n}\n```"
+    },
+    {
+      "task_id": "ord-0121",
+      "trial": 1,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 83,
+      "completion_tokens": 39,
+      "answer": "```json\n{\"san_pham\": \"2\", \"so_luong\": 2, \"tinh\": \"Giữ nhiệt\", \"giao_nhanh\": true}\n```"
+    },
+    {
+      "task_id": "ord-0121",
+      "trial": 2,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 83,
+      "completion_tokens": 45,
+      "answer": "```json\n{\n  \"san_pham\": \"2\",\n  \"so_luong\": 2,\n  \"tinh\": \"nhiệt\",\n  \"giao_nhanh\": true\n}\n```"
+    },
+    {
+      "task_id": "ord-0206",
+      "trial": 0,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 87,
+      "completion_tokens": 44,
+      "answer": "```json\n{\n  \"san_pham\": \"2\",\n  \"so_luong\": 2,\n  \"tinh\": \"hà\",\n  \"giao_nhanh\": true\n}\n```"
+    },
+    {
+      "task_id": "ord-0206",
+      "trial": 1,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 87,
+      "completion_tokens": 46,
+      "answer": "```json\n{\n  \"san_pham\": \"2\",\n  \"so_luong\": 2,\n  \"tinh\": \"hàm lượng\",\n  \"giao_nhanh\": true\n}\n```"
+    },
+    {
+      "task_id": "ord-0206",
+      "trial": 2,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 87,
+      "completion_tokens": 45,
+      "answer": "```json\n{\n  \"san_pham\": \"2\",\n  \"so_luong\": 2,\n  \"tinh\": \"nhiệt\",\n  \"giao_nhanh\": true\n}\n```"
+    },
+    {
+      "task_id": "ord-0131",
+      "trial": 0,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 81,
+      "completion_tokens": 50,
+      "answer": "```json\n{\n  \"san_pham\": \"ốp lưng x2\",\n  \"so_luong\": 1,\n  \"tinh\": \"giao Vinh\",\n  \"giao_nhanh\": false\n}\n```"
+    },
+    {
+      "task_id": "ord-0131",
+      "trial": 1,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 81,
+      "completion_tokens": 50,
+      "answer": "```json\n{\n  \"san_pham\": \"ốp lưng x2\",\n  \"so_luong\": 1,\n  \"tinh\": \"giao Vinh\",\n  \"giao_nhanh\": false\n}\n```"
+    },
+    {
+      "task_id": "ord-0131",
+      "trial": 2,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 81,
+      "completion_tokens": 50,
+      "answer": "```json\n{\n  \"san_pham\": \"ốp lưng x2\",\n  \"so_luong\": 2,\n  \"tinh\": \"giao Vinh\",\n  \"giao_nhanh\": false\n}\n```"
+    },
+    {
+      "task_id": "ord-0046",
+      "trial": 0,
+      "score": 1.0,
+      "ok": true,
+      "prompt_tokens": 79,
+      "completion_tokens": 39,
+      "answer": "```json\n{\"san_pham\": \"balo\", \"so_luong\": 4, \"tinh\": \"huế\", \"giao_nhanh\": false}\n```"
+    },
+    {
+      "task_id": "ord-0046",
+      "trial": 1,
+      "score": 1.0,
+      "ok": true,
+      "prompt_tokens": 79,
+      "completion_tokens": 39,
+      "answer": "```json\n{\"san_pham\": \"balo\", \"so_luong\": 4, \"tinh\": \"huế\", \"giao_nhanh\": false}\n```"
+    },
+    {
+      "task_id": "ord-0046",
+      "trial": 2,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 79,
+      "completion_tokens": 40,
+      "answer": "```json\n{\"san_pham\": \"balo\", \"so_luong\": 4, \"tinh\": \"trang trí\", \"giao_nhanh\": false}\n```"
+    },
+    {
+      "task_id": "ord-0129",
+      "trial": 0,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 78,
+      "completion_tokens": 40,
+      "answer": "```json\n{\"san_pham\": \"5\", \"so_luong\": 5, \"tinh\": \"tai nghe\", \"giao_nhanh\": true}\n```"
+    },
+    {
+      "task_id": "ord-0129",
+      "trial": 1,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 78,
+      "completion_tokens": 40,
+      "answer": "```json\n{\"san_pham\": \"5\", \"so_luong\": 5, \"tinh\": \"tai nghe\", \"giao_nhanh\": false}\n```"
+    },
+    {
+      "task_id": "ord-0129",
+      "trial": 2,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 78,
+      "completion_tokens": 47,
+      "answer": "```json\n{\n  \"san_pham\": \"tai nghe\",\n  \"so_luong\": 5,\n  \"tinh\": \"mới\",\n  \"giao_nhanh\": true\n}\n```"
+    },
+    {
+      "task_id": "ord-0135",
+      "trial": 0,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 77,
+      "completion_tokens": 47,
+      "answer": "```json\n{\n  \"san_pham\": \"áo thun\",\n  \"so_luong\": 1,\n  \"tinh\": \"Hà Nội\",\n  \"giao_nhanh\": true\n}\n```"
+    },
+    {
+      "task_id": "ord-0135",
+      "trial": 1,
+      "score": 1.0,
+      "ok": true,
+      "prompt_tokens": 77,
+      "completion_tokens": 41,
+      "answer": "```json\n{\"san_pham\": \"áo thun\", \"so_luong\": 1, \"tinh\": \"hà nội\", \"giao_nhanh\": false}\n```"
+    },
+    {
+      "task_id": "ord-0135",
+      "trial": 2,
+      "score": 1.0,
+      "ok": true,
+      "prompt_tokens": 77,
+      "completion_tokens": 41,
+      "answer": "```json\n{\"san_pham\": \"áo thun\", \"so_luong\": 1, \"tinh\": \"hà Nội\", \"giao_nhanh\": false}\n```"
+    },
+    {
+      "task_id": "ord-0060",
+      "trial": 0,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 86,
+      "completion_tokens": 47,
+      "answer": "```json\n{\n  \"san_pham\": \"sạc dự phòng\",\n  \"so_luong\": 1,\n  \"tinh\": \"thường\",\n  \"giao_nhanh\": true\n}\n```"
+    },
+    {
+      "task_id": "ord-0060",
+      "trial": 1,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 86,
+      "completion_tokens": 49,
+      "answer": "```json\n{\n  \"san_pham\": \"dự phòng\",\n  \"so_luong\": 1,\n  \"tinh\": \"giao_nhanh\",\n  \"giao_nhanh\": true\n}\n```"
+    },
+    {
+      "task_id": "ord-0060",
+      "trial": 2,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 86,
+      "completion_tokens": 48,
+      "answer": "```json\n{\n  \"san_pham\": \"dự phòng\",\n  \"so_luong\": 1,\n  \"tinh\": \"cần thơ\",\n  \"giao_nhanh\": true\n}\n```"
+    },
+    {
+      "task_id": "ord-0201",
+      "trial": 0,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 86,
+      "completion_tokens": 41,
+      "answer": "```json\n{\"san_pham\": \"nồi chiên\", \"so_luong\": 5, \"tinh\": \"chiên\", \"giao_nhanh\": true}\n```"
+    },
+    {
+      "task_id": "ord-0201",
+      "trial": 1,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 86,
+      "completion_tokens": 47,
+      "answer": "```json\n{\n  \"san_pham\": \"nồi chiên\",\n  \"so_luong\": 5,\n  \"tinh\": \"chiên\",\n  \"giao_nhanh\": true\n}\n```"
+    },
+    {
+      "task_id": "ord-0201",
+      "trial": 2,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 86,
+      "completion_tokens": 41,
+      "answer": "```json\n{\"san_pham\": \"nồi chiên\", \"so_luong\": 5, \"tinh\": \"chiên\", \"giao_nhanh\": true}\n```"
+    },
+    {
+      "task_id": "ord-0000",
+      "trial": 0,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 84,
+      "completion_tokens": 41,
+      "answer": "```json\n{\"san_pham\": \"giày chạy\", \"so_luong\": 4, \"tinh\": \"Hải Phòng\", \"giao_nhanh\": true}\n```"
+    },
+    {
+      "task_id": "ord-0000",
+      "trial": 1,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 84,
+      "completion_tokens": 47,
+      "answer": "```json\n{\n  \"san_pham\": \"giày chạy\",\n  \"so_luong\": 4,\n  \"tinh\": \"Hải Phòng\",\n  \"giao_nhanh\": true\n}\n```"
+    },
+    {
+      "task_id": "ord-0000",
+      "trial": 2,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 84,
+      "completion_tokens": 47,
+      "answer": "```json\n{\n  \"san_pham\": \"giày chạy\",\n  \"so_luong\": 4,\n  \"tinh\": \"Hải Phòng\",\n  \"giao_nhanh\": true\n}\n```"
+    },
+    {
+      "task_id": "ord-0003",
+      "trial": 0,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 76,
+      "completion_tokens": 48,
+      "answer": "```json\n{\n  \"san_pham\": \"balo x5\",\n  \"so_luong\": 1,\n  \"tinh\": \"Hà Nội\",\n  \"giao_nhanh\": false\n}\n```"
+    },
+    {
+      "task_id": "ord-0003",
+      "trial": 1,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 76,
+      "completion_tokens": 42,
+      "answer": "```json\n{\"san_pham\": \"balo x5\", \"so_luong\": 1, \"tinh\": \"Hà Nội\", \"giao_nhanh\": true}\n```"
+    },
+    {
+      "task_id": "ord-0003",
+      "trial": 2,
+      "score": 0.0,
+      "ok": false,
+      "prompt_tokens": 76,
+      "completion_tokens": 42,
+      "answer": "```json\n{\"san_pham\": \"balo x5\", \"so_luong\": 1, \"tinh\": \"hà Nội\", \"giao_nhanh\": false}\n```"
+    }
+  ],
+  "adapter": null,
+  "adapter_origin": null,
+  "evaluation": "live",
+  "batch_size": 8
+}

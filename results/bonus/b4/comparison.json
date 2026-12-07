@@ -1,0 +1,26 @@
+{
+  "file": "n21-Q4_K_M.gguf",
+  "sha256": "47c31cef5b23991cbfbac2d1a3912a0e60490f381577fe54c3307ee2ed11cef9",
+  "llama_tag": "b12977",
+  "with_template_kwargs": {
+    "pass1": 1.0,
+    "pass_k": 1.0,
+    "tokens_per_solved": 3053,
+    "trials": 60,
+    "solved": 60,
+    "tokens": 183154,
+    "format": 1.0,
+    "template_kwargs_sent": true
+  },
+  "without_template_kwargs": {
+    "pass1": 0.2667,
+    "pass_k": 0.2,
+    "tokens_per_solved": 9947,
+    "trials": 60,
+    "solved": 16,
+    "tokens": 159149,
+    "format": 0.8929,
+    "template_kwargs_sent": false
+  },
+  "delta": -0.8
+}

@@ -23,7 +23,7 @@ Mỗi contract có 20 task, mỗi task chạy ba lượt ở nhiệt độ 0,7. 
 | Tool | Few-shot → zero-shot | 0.35 → 0.95 | 10.776 → 3.025 |
 | SQL | Few-shot → few-shot | 0.15 → 0.45 | 1.785 → 1.134 |
 
-Trên tool, few-shot là prompt mạnh nhất của base (zero-shot đạt 0.20). Adapter thắng từ 7 lên 19 task đạt cả ba lượt, tăng 60 điểm phần trăm và giảm khoảng 72% token/lượt PASS. Trên SQL chưa train, cùng prompt few-shot, adapter tăng 30 điểm phần trăm. [So sánh](../results/compare.json) · [Các run](../results/summary.md)
+Trên tool, few-shot là prompt mạnh nhất của base (zero-shot đạt 0.20). Adapter đạt cả ba lượt trên 19/20 task, so với 7/20 của base. Điểm tăng 60 điểm phần trăm và token/lượt PASS giảm khoảng 72%. Trên SQL chưa train, cùng prompt few-shot, adapter tăng 30 điểm phần trăm. [So sánh](../results/compare.json) · [Các run](../results/summary.md)
 
 ## 4 · Chạy lại sau export
 
@@ -32,10 +32,12 @@ Trên tool, few-shot là prompt mạnh nhất của base (zero-shot đạt 0.20)
 | Dung lượng (MB) | — | 1.198,2 | 639,4 | 396,7 |
 | pass³ | 0.95 | 1.00 | 1.00 | 1.00 |
 
-Cả ba GGUF có chat template và đạt 60/60 lượt PASS qua llama-server `b12977`. Mỗi bản tăng 5 điểm phần trăm so với HF trên cùng tập con. [Kết quả export](../results/export.json) · [SHA-256](../results/artifacts.json)
+Cả ba GGUF có chat template và đạt 60/60 lượt PASS qua llama-server `b12977`. Mỗi bản tăng 5 điểm phần trăm so với HF trên cùng tập con. [Kết quả export](../results/export.json) · [Thư mục nộp mô hình trên Google Drive](https://drive.google.com/drive/folders/1u5B23Ar9ybwgMZeABUKwL3Wsf-hmr8Qc?usp=sharing) · [SHA-256 của adapter và GGUF](../results/artifacts.json)
 
 [Adapter ZIP](https://drive.google.com/file/d/1pDub11XEczMpPIpHtbCqwZ0VnQQ8PHz8/view) · [F16](https://drive.google.com/file/d/12w9r-0ELAyJ9EZePTkJZuskj9dIDwaS_/view) · [Q8_0](https://drive.google.com/file/d/1TAqeOa3aNjrKcTs6Irw5yysOtZaBl9aC/view) · [Q4_K_M](https://drive.google.com/file/d/1dyPaRWaAVQPHezJ28F9vInlVzGOvwcYt/view)
 
+**Thí nghiệm bổ sung.** Khi train cả tool và SQL, pass³ trên trích đơn hàng giữ ở 0.05 nhưng số lượt PASS giảm từ 12/60 xuống 7/60. Với ngân sách tham số gần bằng nhau, LoRA chỉ gắn vào `q_proj,v_proj` đạt 1.00 trên tool so với 0.95 của all-linear. Trên cùng tệp Q4_K_M, bỏ `enable_thinking=false` làm pass³ giảm từ 1.00 xuống 0.20. [Bảng B2–B4 và trial](../results/bonus/summary.md) · [Đối soát số liệu](../results/trial_audit.json)
+
 ## 5 · Giới hạn của phép đo
 
-Tôi chọn prompt base và so sánh trên cùng 20 task dev mỗi contract, với một seed train. Chênh lệch HF–GGUF chỉ tương ứng một task đạt thêm cả ba lượt. Hai backend có thể lấy mẫu khác nhau nên mức tăng này chưa đủ để kết luận lượng tử hoá cải thiện chất lượng. [Bằng chứng bonus B2–B4](../results/bonus/summary.md)
+Tôi chọn prompt base và so sánh trên cùng 20 task dev mỗi contract, với một seed train. Chênh lệch HF–GGUF chỉ tương ứng một task đạt thêm cả ba lượt. Hai backend có thể lấy mẫu khác nhau nên mức tăng này chưa đủ để kết luận lượng tử hoá cải thiện chất lượng.

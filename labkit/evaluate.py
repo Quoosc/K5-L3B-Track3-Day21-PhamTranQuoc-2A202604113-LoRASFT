@@ -109,7 +109,7 @@ def run(backend, tasks: list[dict], contract: str, mode: str = "zero", k: int = 
     tokens = sum(e["ptok"] + e["ctok"] for e in eps)
     res = {
         "contract": contract, "mode": mode, "model": backend.label, "backend": backend.name, "label": label,
-        "k": k, "temperature": temperature, "n_tasks": len(tasks), "task_ids": sorted(per_task),
+        "k": k, "temperature": temperature, "batch_size": batch_size, "n_tasks": len(tasks), "task_ids": sorted(per_task),
         "pass1": round(solved / n_trials, 4),
         "pass_k": round(sum(all(v) for v in per_task.values()) / len(per_task), 4),
         "format": round(sum(e["fmt_ok"] for e in eps) / max(1, sum(e["fmt_n"] for e in eps)), 4),

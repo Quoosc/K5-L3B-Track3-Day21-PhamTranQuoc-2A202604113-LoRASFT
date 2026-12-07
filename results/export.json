@@ -1,0 +1,68 @@
+{
+ "files": [
+  {
+   "file": "adapted (HF, tr\u01b0\u1edbc export)",
+   "size_mb": null,
+   "pass_k": 0.95,
+   "pass1": 0.9667,
+   "format": 1.0
+  },
+  {
+   "file": "n21-f16.gguf",
+   "size_mb": 1198.2,
+   "pass_k": 1.0,
+   "pass1": 1.0,
+   "format": 1.0,
+   "sha256": "891bffa441747f8907a66abea09600ef9d0383e7cd607a1b47bc00e77cd1cab9",
+   "template_in_gguf": true
+  },
+  {
+   "file": "n21-Q8_0.gguf",
+   "size_mb": 639.4,
+   "pass_k": 1.0,
+   "pass1": 1.0,
+   "format": 1.0,
+   "sha256": "4debfae3473244592e6f9a8a497769bfe5851c055472f3ccb98ff4e7161e7d4f",
+   "template_in_gguf": true
+  },
+  {
+   "file": "n21-Q4_K_M.gguf",
+   "size_mb": 396.7,
+   "pass_k": 1.0,
+   "pass1": 1.0,
+   "format": 1.0,
+   "sha256": "47c31cef5b23991cbfbac2d1a3912a0e60490f381577fe54c3307ee2ed11cef9",
+   "template_in_gguf": true
+  }
+ ],
+ "template_in_gguf": true,
+ "same_task_ids": true,
+ "template_kwargs_sent": true,
+ "task_ids": [
+  "A-0019",
+  "A-0021",
+  "A-0022",
+  "A-0035",
+  "A-0036",
+  "A-0044",
+  "A-0049",
+  "A-0053",
+  "A-0056",
+  "A-0057",
+  "A-0058",
+  "A-0065",
+  "A-0067",
+  "A-0075",
+  "A-0078",
+  "A-0079",
+  "A-0080",
+  "A-0082",
+  "A-0084",
+  "A-0087"
+ ],
+ "k": 3,
+ "adapter": "adapters/n21-lora",
+ "llama_tag": "b12977",
+ "track": "logix",
+ "bench": null
+}

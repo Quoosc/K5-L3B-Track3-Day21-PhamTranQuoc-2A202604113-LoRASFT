@@ -10,9 +10,11 @@ Compares every exported file against the pre-export score in results/adapted-<co
 Free track: --bench <same benchmark as step 3> [--model <base>] compares against results/adapted-custom-zero.json.
 """
 import argparse
+import hashlib
 import json
 import os
 import platform
+from pathlib import Path
 
 from _common import ROOT, banner
 
@@ -40,37 +42,40 @@ merged = export.merge(a.adapter, "out/merged", model_id=a.model)
 tools = export.llama_tools()
 if not tools["quantize"] or not tools["server"]:
     tools.update(export.fetch_binaries())
-from pathlib import Path
 src = Path(tools["src"]) if tools["convert"] else export.fetch_converter()
 
 banner("convert → GGUF f16")
 f16 = export.convert(merged, ROOT / "out" / ("custom-f16.gguf" if a.bench else "n21-f16.gguf"), src)
 files = [f16] + [export.quantize(tools["quantize"], f16, q) for q in a.quants]
-tpl = export.gguf_template(files[-1], src)
-print(f"chat template stored in GGUF: {'yes' if tpl else 'NO'} ({len(tpl or '')} chars)")
-
-if a.no_template_kwargs:
-    import labkit.prompts as P
-    P.chat_kwargs = lambda: {}
+templates = {f.name: export.gguf_template(f, src) for f in files}
+for filename, template in templates.items():
+    print(f"{filename}: chat template {'present' if template else 'missing'} ({len(template or '')} chars)")
 
 if a.bench:      # free track
     from labkit import custom
     bench = custom.Bench(a.bench, default_scorer=a.scorer, threshold=a.threshold)
     dev = bench.items[: a.limit or None]
-    before = json.loads((ROOT / "results" / "adapted-custom-zero.json").read_text())
+    before = json.loads((ROOT / "results" / "adapted-custom-zero.json").read_text(encoding="utf-8"))
 else:
     dev = [t for t in data.load_tasks() if t["split"] == "dev" and t["contract"] == a.contract][: a.limit or None]
-    before = json.loads((ROOT / "results" / f"adapted-{a.contract}-zero.json").read_text())
+    before = json.loads((ROOT / "results" / f"adapted-{a.contract}-zero.json").read_text(encoding="utf-8"))
+assert before["k"] == a.k, "GGUF and HF must be evaluated with the same k"
+if before.get("adapter"):
+    assert (ROOT / before["adapter"]).resolve() == (ROOT / a.adapter).resolve(), "wrong HF reference adapter"
 rows = [before | {"name": "adapted (HF, trước export)"}]
 gpu = 99 if platform.system() == "Darwin" or os.environ.get("N21_GPU_LAYERS") else 0
 for f in files:
     banner(f"serve {f.name}")
     with export.Server(tools["server"], f, port=a.port, gpu_layers=int(os.environ.get("N21_GPU_LAYERS", gpu))) as srv:
-        be = ServerBackend(srv.url, label=f.name)
+        be = ServerBackend(srv.url, label=f.name, template_kwargs=not a.no_template_kwargs)
         r = (custom.evaluate(be, bench, dev, mode="zero", k=a.k, max_new_tokens=a.max_new, label="live") if a.bench
-             else evaluate.run(be, dev, a.contract, mode="zero", k=a.k, label="live"))
+             else evaluate.run(be, dev, a.contract, mode="zero", k=a.k, temperature=before["temperature"], label="live"))
     r["name"] = f.name
     r["size_mb"] = round(f.stat().st_size / 1e6, 1)
+    with f.open("rb") as handle:
+        r["sha256"] = hashlib.file_digest(handle, "sha256").hexdigest()
+    r["template_in_gguf"] = bool(templates[f.name])
+    r["template_kwargs_sent"] = not a.no_template_kwargs
     evaluate.save(r, "export-" + f.stem)
     rows.append(r)
 
@@ -83,8 +88,9 @@ if ids != before["task_ids"]:
                         "pass1": round(sum(per.values()) / (len(per) * before["k"]), 4)}
 ids_ok = all(r["task_ids"] == rows[0]["task_ids"] for r in rows[1:])
 out = {"files": [{"file": r["name"], "size_mb": r.get("size_mb"), "pass_k": r["pass_k"], "pass1": r["pass1"],
-                  "format": r["format"]} for r in rows],
-       "template_in_gguf": bool(tpl), "same_task_ids": bool(ids_ok), "template_kwargs_sent": not a.no_template_kwargs,
+                  "format": r["format"], **{key: r[key] for key in ("sha256", "template_in_gguf") if key in r}} for r in rows],
+       "template_in_gguf": all(templates.values()), "same_task_ids": bool(ids_ok), "template_kwargs_sent": not a.no_template_kwargs,
+       "task_ids": ids, "k": a.k, "adapter": a.adapter, "llama_tag": export.LLAMA_TAG,
        "track": "free" if a.bench else "logix", "bench": a.bench}
 (ROOT / "results" / "export.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
 print("\n" + evaluate.table(rows))

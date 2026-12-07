@@ -1,0 +1,668 @@
+{
+ "contract": "sql",
+ "mode": "few",
+ "model": "Qwen/Qwen3-0.6B + E:\\AITC\\K5-L3B-Track3-Day21-PhamTranQuoc-2A202604113-LoRASFT\\adapters\\n21-lora",
+ "backend": "hf",
+ "label": "live",
+ "k": 3,
+ "temperature": 0.7,
+ "batch_size": 8,
+ "n_tasks": 20,
+ "task_ids": [
+  "B-0005",
+  "B-0008",
+  "B-0020",
+  "B-0026",
+  "B-0038",
+  "B-0039",
+  "B-0056",
+  "B-0069",
+  "B-0080",
+  "B-0081",
+  "B-0087",
+  "B-0091",
+  "B-0092",
+  "B-0105",
+  "B-0110",
+  "B-0111",
+  "B-0122",
+  "B-0129",
+  "B-0151",
+  "B-0158"
+ ],
+ "pass1": 0.45,
+ "pass_k": 0.45,
+ "format": 1.0,
+ "prompt_tokens_per_call": 471,
+ "tokens_per_solved": 1134,
+ "wall_s": 79.9,
+ "per_task": {
+  "B-0005": 0,
+  "B-0008": 3,
+  "B-0020": 0,
+  "B-0026": 3,
+  "B-0038": 3,
+  "B-0039": 0,
+  "B-0056": 3,
+  "B-0069": 0,
+  "B-0080": 3,
+  "B-0081": 0,
+  "B-0087": 0,
+  "B-0091": 3,
+  "B-0092": 0,
+  "B-0105": 0,
+  "B-0110": 3,
+  "B-0111": 0,
+  "B-0122": 3,
+  "B-0129": 0,
+  "B-0151": 0,
+  "B-0158": 3
+ },
+ "failures": [
+  [
+   "kết quả lệch (30 vs 3 dòng)",
+   6
+  ],
+  [
+   "kết quả lệch (0 vs 18 dòng)",
+   3
+  ],
+  [
+   "kết quả lệch (57 vs 57 dòng)",
+   3
+  ],
+  [
+   "kết quả lệch (79 vs 79 dòng)",
+   3
+  ],
+  [
+   "kết quả lệch (155 vs 155 dòng)",
+   3
+  ],
+  [
+   "kết quả lệch (13 vs 13 dòng)",
+   3
+  ]
+ ],
+ "demo_task_ids": [
+  "B-0235",
+  "B-0254",
+  "B-0433",
+  "B-0303"
+ ],
+ "trials": [
+  {
+   "task_id": "B-0005",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 477,
+   "completion_tokens": 49,
+   "ok": false,
+   "reason": "kết quả lệch (5 vs 3 dòng)"
+  },
+  {
+   "task_id": "B-0005",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 477,
+   "completion_tokens": 60,
+   "ok": false,
+   "reason": "kết quả lệch (0 vs 3 dòng)"
+  },
+  {
+   "task_id": "B-0005",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 477,
+   "completion_tokens": 50,
+   "ok": false,
+   "reason": "kết quả lệch (5 vs 3 dòng)"
+  },
+  {
+   "task_id": "B-0008",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 471,
+   "completion_tokens": 49,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0008",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 471,
+   "completion_tokens": 49,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0008",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 471,
+   "completion_tokens": 49,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0020",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 471,
+   "completion_tokens": 39,
+   "ok": false,
+   "reason": "kết quả lệch (30 vs 3 dòng)"
+  },
+  {
+   "task_id": "B-0020",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 471,
+   "completion_tokens": 44,
+   "ok": false,
+   "reason": "kết quả lệch (30 vs 3 dòng)"
+  },
+  {
+   "task_id": "B-0020",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 471,
+   "completion_tokens": 40,
+   "ok": false,
+   "reason": "kết quả lệch (30 vs 3 dòng)"
+  },
+  {
+   "task_id": "B-0026",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 469,
+   "completion_tokens": 31,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0026",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 469,
+   "completion_tokens": 31,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0026",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 469,
+   "completion_tokens": 31,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0038",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 466,
+   "completion_tokens": 30,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0038",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 466,
+   "completion_tokens": 30,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0038",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 466,
+   "completion_tokens": 30,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0039",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 463,
+   "completion_tokens": 40,
+   "ok": false,
+   "reason": "kết quả lệch (0 vs 18 dòng)"
+  },
+  {
+   "task_id": "B-0039",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 463,
+   "completion_tokens": 31,
+   "ok": false,
+   "reason": "kết quả lệch (0 vs 18 dòng)"
+  },
+  {
+   "task_id": "B-0039",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 463,
+   "completion_tokens": 33,
+   "ok": false,
+   "reason": "kết quả lệch (0 vs 18 dòng)"
+  },
+  {
+   "task_id": "B-0056",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 471,
+   "completion_tokens": 49,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0056",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 471,
+   "completion_tokens": 49,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0056",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 471,
+   "completion_tokens": 49,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0069",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 478,
+   "completion_tokens": 50,
+   "ok": false,
+   "reason": "kết quả lệch (57 vs 57 dòng)"
+  },
+  {
+   "task_id": "B-0069",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 478,
+   "completion_tokens": 53,
+   "ok": false,
+   "reason": "kết quả lệch (57 vs 57 dòng)"
+  },
+  {
+   "task_id": "B-0069",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 478,
+   "completion_tokens": 66,
+   "ok": false,
+   "reason": "kết quả lệch (57 vs 57 dòng)"
+  },
+  {
+   "task_id": "B-0080",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 471,
+   "completion_tokens": 49,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0080",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 471,
+   "completion_tokens": 51,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0080",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 471,
+   "completion_tokens": 47,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0081",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 476,
+   "completion_tokens": 54,
+   "ok": false,
+   "reason": "kết quả lệch (79 vs 79 dòng)"
+  },
+  {
+   "task_id": "B-0081",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 476,
+   "completion_tokens": 34,
+   "ok": false,
+   "reason": "kết quả lệch (79 vs 79 dòng)"
+  },
+  {
+   "task_id": "B-0081",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 476,
+   "completion_tokens": 39,
+   "ok": false,
+   "reason": "kết quả lệch (79 vs 79 dòng)"
+  },
+  {
+   "task_id": "B-0087",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 463,
+   "completion_tokens": 33,
+   "ok": false,
+   "reason": "kết quả lệch (18 vs 18 dòng)"
+  },
+  {
+   "task_id": "B-0087",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 463,
+   "completion_tokens": 38,
+   "ok": false,
+   "reason": "kết quả lệch (18 vs 18 dòng)"
+  },
+  {
+   "task_id": "B-0087",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 463,
+   "completion_tokens": 32,
+   "ok": false,
+   "reason": "kết quả lệch (195 vs 18 dòng)"
+  },
+  {
+   "task_id": "B-0091",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 467,
+   "completion_tokens": 30,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0091",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 467,
+   "completion_tokens": 30,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0091",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 467,
+   "completion_tokens": 30,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0092",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 471,
+   "completion_tokens": 40,
+   "ok": false,
+   "reason": "kết quả lệch (30 vs 3 dòng)"
+  },
+  {
+   "task_id": "B-0092",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 471,
+   "completion_tokens": 40,
+   "ok": false,
+   "reason": "kết quả lệch (30 vs 3 dòng)"
+  },
+  {
+   "task_id": "B-0092",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 471,
+   "completion_tokens": 41,
+   "ok": false,
+   "reason": "kết quả lệch (30 vs 3 dòng)"
+  },
+  {
+   "task_id": "B-0105",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 478,
+   "completion_tokens": 39,
+   "ok": false,
+   "reason": "kết quả lệch (155 vs 155 dòng)"
+  },
+  {
+   "task_id": "B-0105",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 478,
+   "completion_tokens": 53,
+   "ok": false,
+   "reason": "kết quả lệch (155 vs 155 dòng)"
+  },
+  {
+   "task_id": "B-0105",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 478,
+   "completion_tokens": 50,
+   "ok": false,
+   "reason": "kết quả lệch (155 vs 155 dòng)"
+  },
+  {
+   "task_id": "B-0110",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 469,
+   "completion_tokens": 30,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0110",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 469,
+   "completion_tokens": 30,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0110",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 469,
+   "completion_tokens": 30,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0111",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 466,
+   "completion_tokens": 34,
+   "ok": false,
+   "reason": "kết quả lệch (13 vs 13 dòng)"
+  },
+  {
+   "task_id": "B-0111",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 466,
+   "completion_tokens": 34,
+   "ok": false,
+   "reason": "kết quả lệch (13 vs 13 dòng)"
+  },
+  {
+   "task_id": "B-0111",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 466,
+   "completion_tokens": 34,
+   "ok": false,
+   "reason": "kết quả lệch (13 vs 13 dòng)"
+  },
+  {
+   "task_id": "B-0122",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 466,
+   "completion_tokens": 31,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0122",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 466,
+   "completion_tokens": 31,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0122",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 466,
+   "completion_tokens": 31,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0129",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 475,
+   "completion_tokens": 60,
+   "ok": false,
+   "reason": "kết quả lệch (1 vs 43 dòng)"
+  },
+  {
+   "task_id": "B-0129",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 475,
+   "completion_tokens": 52,
+   "ok": false,
+   "reason": "kết quả lệch (43 vs 43 dòng)"
+  },
+  {
+   "task_id": "B-0129",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 475,
+   "completion_tokens": 65,
+   "ok": false,
+   "reason": "kết quả lệch (43 vs 43 dòng)"
+  },
+  {
+   "task_id": "B-0151",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 477,
+   "completion_tokens": 23,
+   "ok": false,
+   "reason": "kết quả lệch (1 vs 1 dòng)"
+  },
+  {
+   "task_id": "B-0151",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 477,
+   "completion_tokens": 23,
+   "ok": false,
+   "reason": "kết quả lệch (1 vs 1 dòng)"
+  },
+  {
+   "task_id": "B-0151",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 477,
+   "completion_tokens": 23,
+   "ok": false,
+   "reason": "kết quả lệch (1 vs 1 dòng)"
+  },
+  {
+   "task_id": "B-0158",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 466,
+   "completion_tokens": 31,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0158",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 466,
+   "completion_tokens": 31,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0158",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 466,
+   "completion_tokens": 31,
+   "ok": true,
+   "reason": "kết quả khớp"
+  }
+ ],
+ "samples": [
+  {
+   "task_id": "B-0005",
+   "user": "Những xe lạnh nào đang rảnh ở DN1 với tải trọng từ 2000 kg trở lên?",
+   "verdict": {
+    "ok": false,
+    "reason": "kết quả lệch (5 vs 3 dòng)"
+   },
+   "episode": "```sql\nSELECT vehicles.id, vehicles.type, vehicles.capacity_kg, vehicles.status\nFROM vehicles\nWHERE status = 'available' AND vehicles.capacity_kg >= 2000 AND vehicles.hub = 'DN1';\n```"
+  },
+  {
+   "task_id": "B-0008",
+   "user": "Top 3 khách hàng có nhiều lô nhất (tên và số lô).",
+   "verdict": {
+    "ok": true,
+    "reason": "kết quả khớp"
+   },
+   "episode": "```sql\nSELECT c.name, COUNT(s.id) AS num_shipments\nFROM customers c\nJOIN shipments s ON c.id = s.customer_id\nGROUP BY c.id\nORDER BY num_shipments DESC\nLIMIT 3;\n```"
+  },
+  {
+   "task_id": "B-0020",
+   "user": "3 khách nào gửi nhiều lô nhất? Cho tên và số lượng, giảm dần.",
+   "verdict": {
+    "ok": false,
+    "reason": "kết quả lệch (30 vs 3 dòng)"
+   },
+   "episode": "```sql\nSELECT c.name, COUNT(*) AS quantity\nFROM customers c\nJOIN shipments s ON c.id = s.customer_id\nGROUP BY c.id\nORDER BY quantity DESC;\n```"
+  }
+ ],
+ "name": "adapted-sql-few",
+ "adapter": "adapters/n21-lora",
+ "adapter_origin": "student",
+ "evaluation": "live"
+}

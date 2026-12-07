@@ -1,0 +1,47 @@
+{
+  "input_sha256": {
+    "tasks.jsonl": "53e626fcba3b3079796f564f8aea2f3853732a7f410d6c4f152ac6807dc763ea",
+    "trajectories.jsonl": "204004e24e9628dd89eacef041dcb0684ffa6c5ec86d9669a215dab9f3604dc2"
+  },
+  "tasks": {
+    "tool": {
+      "train": 360,
+      "dev": 60
+    },
+    "sql": {
+      "train": 360,
+      "dev": 60
+    }
+  },
+  "funnel": {
+    "read": 1058,
+    "after_verdict_filter": 782,
+    "after_dedupe": 727
+  },
+  "trajectories_after_dedupe": {
+    "tool": 360,
+    "sql": 367
+  },
+  "decision_rows": {
+    "tool": 1040,
+    "sql": 367
+  },
+  "train_dev_id_overlap": 0,
+  "row_dev_id_overlap": 0,
+  "sql_gold_groups": 113,
+  "sql_gold_groups_crossing_splits": 0,
+  "few_shot_train_ids": {
+    "tool": [
+      "A-0383",
+      "A-0175",
+      "A-0255",
+      "A-0356"
+    ],
+    "sql": [
+      "B-0235",
+      "B-0254",
+      "B-0433",
+      "B-0303"
+    ]
+  }
+}

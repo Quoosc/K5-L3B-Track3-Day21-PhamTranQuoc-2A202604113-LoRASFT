@@ -1,0 +1,71 @@
+{
+ "config": {
+  "model_id": "Qwen/Qwen3-0.6B",
+  "contracts": [
+   "tool"
+  ],
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.05,
+  "target_modules": "all-linear",
+  "lr": 0.0002,
+  "epochs": 1.0,
+  "effective_batch": 8,
+  "batch_size": 1,
+  "max_length": 1536,
+  "warmup_steps": 10,
+  "seed": 21,
+  "max_rows": 32,
+  "out": "adapters/n21-lora-smoke",
+  "data": null,
+  "mask": "last"
+ },
+ "device": {
+  "device": "cuda",
+  "precision": "bf16",
+  "note": "NVIDIA GeForce RTX 3060 Laptop GPU: Ampere+ → bf16"
+ },
+ "dataset": {
+  "read": 1058,
+  "after_verdict_filter": 782,
+  "after_dedupe": 727,
+  "rows": 32,
+  "tokens": 34252,
+  "supervised_tokens": 977,
+  "supervised_share": 0.0285
+ },
+ "trainable_params": 10092544,
+ "total_params": 606142464,
+ "steps": 4,
+ "wall_s": 30.4,
+ "loss_log": [
+  {
+   "step": 1,
+   "loss": 0.5421
+  },
+  {
+   "step": 2,
+   "loss": 0.8295
+  },
+  {
+   "step": 3,
+   "loss": 0.8527
+  },
+  {
+   "step": 4,
+   "loss": 0.6782
+  }
+ ],
+ "model_revision": null,
+ "batch_size": 1,
+ "gradient_accumulation_steps": 8,
+ "supervised_logits_only": true,
+ "runtime": {
+  "python": "3.12.10",
+  "cuda": "12.8",
+  "torch": "2.11.0+cu128",
+  "transformers": "5.26.0",
+  "peft": "0.22.0",
+  "accelerate": "1.16.0"
+ }
+}

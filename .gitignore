@@ -8,5 +8,8 @@ out/
 !results/.gitkeep
 .venv*/
 .DS_Store
+.env
+.env.*
+*.gguf
 data/custom/
 examples/free/orders.jsonl

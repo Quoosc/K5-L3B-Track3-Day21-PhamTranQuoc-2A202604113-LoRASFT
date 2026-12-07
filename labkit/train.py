@@ -13,8 +13,10 @@ from __future__ import annotations
 
 import json
 import math
+import platform
 import time
 from dataclasses import asdict, dataclass
+from importlib.metadata import version
 from pathlib import Path
 
 from .data import ROOT, IGNORE, assert_no_leak, build_example, decision_rows, load_pool, load_tasks
@@ -91,8 +93,9 @@ def build_custom_dataset(tok, cfg: Config):
 
 
 class Collator:
-    def __init__(self, pad_id: int):
+    def __init__(self, pad_id: int, supervised_logits_only: bool = False):
         self.pad = pad_id
+        self.supervised_logits_only = supervised_logits_only
 
     def __call__(self, batch):
         import torch
@@ -105,18 +108,27 @@ class Collator:
             ids[i, :L] = torch.tensor(b["input_ids"])
             lab[i, :L] = torch.tensor(b["labels"])
             att[i, :L] = 1
-        return {"input_ids": ids, "labels": lab, "attention_mask": att}
+        inputs = {"input_ids": ids, "labels": lab, "attention_mask": att}
+        if self.supervised_logits_only:
+            # The hidden state at p predicts label p+1. Keep the original context and omit only
+            # the vocabulary projection for positions the causal loss would ignore anyway.
+            shifted = torch.nn.functional.pad(lab[:, 1:], (0, 1), value=IGNORE)
+            keep = shifted.ne(IGNORE)
+            inputs.update(logits_to_keep=keep, shift_labels=shifted[keep])
+        return inputs
 
 
 def train(cfg: Config) -> dict:
     import torch
     from peft import LoraConfig, get_peft_model
-    from transformers import AutoModelForCausalLM, AutoTokenizer, Trainer, TrainerCallback, TrainingArguments
+    from transformers import AutoModelForCausalLM, AutoTokenizer, Trainer, TrainerCallback, TrainingArguments, set_seed
+    from transformers.utils.hub import cached_file, extract_commit_hash
 
     from .device import pick
 
     dev = pick()
     print(f"device: {dev.note}")
+    set_seed(cfg.seed)  # seed LoRA initialisation, which happens before Trainer sets its seed
     tok = AutoTokenizer.from_pretrained(cfg.model_id)
     if tok.pad_token_id is None:
         tok.pad_token = tok.eos_token
@@ -125,6 +137,8 @@ def train(cfg: Config) -> dict:
 
     load_dtype = torch.bfloat16 if dev.precision == "bf16" else torch.float32   # fp16 AMP wants fp32 masters
     model = AutoModelForCausalLM.from_pretrained(cfg.model_id, dtype=load_dtype)
+    config_file = cached_file(cfg.model_id, "config.json", local_files_only=True)
+    revision = extract_commit_hash(config_file, getattr(model.config, "_commit_hash", None))
     model.config.use_cache = False
     lcfg = LoraConfig(r=cfg.r, lora_alpha=cfg.alpha, lora_dropout=cfg.dropout,
                       target_modules=cfg.target_modules, task_type="CAUSAL_LM")
@@ -152,11 +166,12 @@ def train(cfg: Config) -> dict:
     args = TrainingArguments(
         output_dir=str(ROOT / cfg.out / "_ckpt"), per_device_train_batch_size=bs,
         gradient_accumulation_steps=accum, learning_rate=cfg.lr, num_train_epochs=cfg.epochs,
-        lr_scheduler_type="cosine", warmup_steps=cfg.warmup_steps, logging_steps=5, save_strategy="no",
+        lr_scheduler_type="cosine", warmup_steps=cfg.warmup_steps, logging_steps=1 if cfg.max_rows else 5, save_strategy="no",
         report_to=[], seed=cfg.seed, bf16=dev.precision == "bf16", fp16=dev.precision == "fp16",
         use_cpu=dev.device == "cpu", remove_unused_columns=False, dataloader_pin_memory=False,
     )
-    trainer = Trainer(model=model, args=args, train_dataset=ds, data_collator=Collator(tok.pad_token_id),
+    compact_logits = dev.device == "cuda" and not cfg.data and model.config.model_type == "qwen3"
+    trainer = Trainer(model=model, args=args, train_dataset=ds, data_collator=Collator(tok.pad_token_id, compact_logits),
                       callbacks=[Log()])
     t0 = time.time()
     trainer.train()
@@ -166,7 +181,11 @@ def train(cfg: Config) -> dict:
     model.save_pretrained(out)
     tok.save_pretrained(out)
     meta = {"config": asdict(cfg), "device": asdict(dev), "dataset": report, "trainable_params": n_train,
-            "total_params": n_all, "steps": steps, "wall_s": round(wall, 1), "loss_log": log}
+            "total_params": n_all, "steps": trainer.state.global_step, "wall_s": round(wall, 1), "loss_log": log,
+            "model_revision": revision, "batch_size": bs, "gradient_accumulation_steps": accum,
+            "supervised_logits_only": compact_logits,
+            "runtime": {"python": platform.python_version(), "cuda": torch.version.cuda,
+                        **{name: version(name) for name in ("torch", "transformers", "peft", "accelerate")}}}
     (out / "train_meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"saved adapter → {out}  ({wall / 60:.1f} min)")
     return meta

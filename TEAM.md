@@ -1,27 +1,14 @@
-# LAB 21 · Nhóm
+# Lab 21 · Bài cá nhân
 
-Tên nhóm: [điền] · Lớp: [L3A / L3B] · Repo: [điền tên repo theo SUBMISSION.md]
+**Lớp L3B** · Repo `K5-L3B-Track3-Day21-PhamTranQuoc-2A202604113-LoRASFT`
 
-| STT | Họ và tên | MSSV | Vai trò | Đã nộp link LMS |
+| STT | Họ và tên | MSSV | Vai trò | Đã nộp bài lên LMS |
 |---|---|---|---|---|
-| 1 | [điền] (trưởng nhóm) | [điền] | [điền] | [có / chưa] |
-| 2 | [điền] | [điền] | [điền] | [có / chưa] |
-| 3 | [điền] | [điền] | [điền] | [có / chưa] |
+| 1 | Phạm Trấn Quốc | 2A202604113 | Người thực hiện (cá nhân) | Có |
 
-Nhóm 1 người chỉ cần điền dòng 1. Xoá các dòng không dùng.
+## PhamTranQuoc-2A202604113
 
-# Cá nhân
+**Checkpoint đã thực hiện** · CP1, CP2, CP3, CP4
+**Tỷ lệ đóng góp** · 100%
 
-Mỗi thành viên có một mục, đặt tên theo mẫu `## HoVaTen-MSSV` (không dấu).
-
-## NguyenVanA-2201234
-
-- Checkpoint đã làm: [CP1 / CP2 / CP3 / CP4]
-- Đã làm gì: [viết 2–3 câu]
-- Đóng góp: [số]%
-
-## HoVaTen-MSSV
-
-- Checkpoint đã làm: [điền]
-- Đã làm gì: [viết 2–3 câu]
-- Đóng góp: [số]%
+Tôi kiểm tra mask theo từng quyết định và thực hiện huấn luyện LoRA cho tác vụ gọi tool trên LogiX. Tôi so sánh adapter với base trên cùng bộ dev, đo ảnh hưởng lên SQL và đối chiếu kết quả trước và sau khi xuất ba bản GGUF. Kết quả và giới hạn của phép đo được trình bày trong [báo cáo cá nhân](submission/REPORT.md).

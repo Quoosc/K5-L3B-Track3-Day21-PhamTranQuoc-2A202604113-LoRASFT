@@ -1,45 +1,39 @@
-# LAB 21 · LoRA SFT trên LogiX
+# Lab 21 · LoRA SFT trên LogiX
 
-**Nhóm** · Chờ xác nhận trong [TEAM.md](../TEAM.md) · **AI đã dùng** · Codex
+**Người thực hiện** · Phạm Trấn Quốc · L3B · 2A202604113 · [Hồ sơ bài cá nhân](../TEAM.md)
 
-**Máy và model** · Windows, RTX 3060 Laptop 6 GB, Qwen/Qwen3-0.6B, BF16 trên CUDA
+**Môi trường** · Windows, RTX 3060 Laptop 6 GB · Qwen/Qwen3-0.6B (`c1899de`) · Adapter tự train, đánh giá live
 
-**Repo** · `K5-L3B-Track3-Day21-PhamTranQuoc-2A202604113-LoRASFT`
-
-**Adapter live** · Train trong lần chạy này từ Qwen `c1899de` · **Link tải** · Chờ đích lưu trữ [Checksum](../results/artifacts.json)
+**Công cụ AI đã dùng** · Codex hỗ trợ mã nguồn và biên tập văn bản. Tôi chịu trách nhiệm về việc kiểm tra số liệu, nhận xét và báo cáo.
 
 ## 1 · Mask audit
 
-Mẫu `A-0002`, bước 3/4, có 37/1.194 token mang loss ở mode `decision`. Prompt inference là tiền tố của dòng train. Chờ nhận xét của nhóm về đoạn quyết định và tool result. [Mask audit](mask_audit.md)
+Ở bước 3/4 của `A-0002`, chỉ 37/1.194 token mang loss, gồm lệnh gán xe và token kết thúc. Kết quả tìm xe là dữ kiện đầu vào. Prompt inference khớp tiền tố của dòng train ngay trước quyết định này. [Trích đoạn và nhận xét](mask_audit.md)
 
-## 2 · Train
+## 2 · Dữ liệu và huấn luyện
 
-Lọc verdict giữ 782/1.058 trajectory, còn 727 sau khử trùng. Split theo `task_id` có giao train–dev bằng 0 và cả 113 nhóm SQL cùng đáp án đều nằm trọn trong một split. Run chính dùng 1.040 dòng tool, r=16, α=32, all-linear, LR 2e-4, một epoch, batch 4 × tích lũy 2, seed 21. Train 25,2 phút và cập nhật 10.092.544 tham số. Loss ở bước 5 và 130 là 0,6836 và 0,0049, đo mức độ khớp dữ liệu train. [Kiểm dữ liệu](../results/data_audit.json) · [Metadata train](../results/train_meta.json)
+Trong 1.058 trajectory có 782 lượt PASS, còn 727 sau khử trùng. Tách theo `task_id` cho giao train–dev bằng 0. Tôi dùng 1.040 dòng tool, LoRA all-linear (r=16, α=32), LR 2e-4, một epoch, batch 4 × tích lũy 2, seed 21. Train mất 25,2 phút. Loss giảm từ 0,6836 ở bước 5 xuống 0,0049 ở bước 130. Tôi dùng điểm dev để đánh giá khả năng hoàn thành task. [Kiểm dữ liệu](../results/data_audit.json) · [Metadata train](../results/train_meta.json)
 
-## 3 · So sánh trên cùng dev ID
+## 3 · Base và adapter trên cùng dev IDs
 
-20 dev ID mỗi contract, k=3, nhiệt độ 0,7. Các run chấm live.
+Mỗi contract có 20 task, mỗi task chạy ba lượt ở nhiệt độ 0,7. Một task đạt pass³ khi cả ba lượt đều PASS. Token/lượt PASS bao gồm cả token đã tiêu ở những lượt hỏng.
 
-| Contract | Run | Prompt | pass^k | Token/lượt PASS |
-|---|---|---|---:|---:|
-| Tool | Base | zero | 0.20 | 7.953 |
-| Tool | Base tốt nhất | few | 0.35 | 10.776 |
-| Tool | Adapter | zero | 0.95 | 3.025 |
-| SQL | Base → adapter tool | few → few | 0.15 → 0.45 | 1.785 → 1.134 |
+| Contract | Base → adapter | pass³ | Token/lượt PASS |
+|---|---|---:|---:|
+| Tool | Few-shot → zero-shot | 0.35 → 0.95 | 10.776 → 3.025 |
+| SQL | Few-shot → few-shot | 0.15 → 0.45 | 1.785 → 1.134 |
 
-Chênh lệch SQL là +30 điểm phần trăm. Ở task `A-0036`, hai lượt adapter trượt vì chưa đổi trạng thái xe theo yêu cầu. Kết luận chờ nhóm diễn giải. [Bảng trial và so sánh](../results/summary.md)
+Trên tool, few-shot là prompt mạnh nhất của base (zero-shot đạt 0.20). Adapter thắng từ 7 lên 19 task đạt cả ba lượt, tăng 60 điểm phần trăm và giảm khoảng 72% token/lượt PASS. Trên SQL chưa train, cùng prompt few-shot, adapter tăng 30 điểm phần trăm. [So sánh](../results/compare.json) · [Các run](../results/summary.md)
 
-## 4 · Export
+## 4 · Chạy lại sau export
 
-| File | MB | pass^k |
-|---|---:|---:|
-| Adapter HF | — | 0.95 |
-| `n21-f16.gguf` | 1.198,2 | 1.00 |
-| `n21-Q8_0.gguf` | 639,4 | 1.00 |
-| `n21-Q4_K_M.gguf` | 396,7 | 1.00 |
+| Trên cùng 20 task tool | HF trước export | GGUF F16 | GGUF Q8_0 | GGUF Q4_K_M |
+|---|---:|---:|---:|---:|
+| Dung lượng (MB) | — | 1.198,2 | 639,4 | 396,7 |
+| pass³ | 0.95 | 1.00 | 1.00 | 1.00 |
 
-Cả ba GGUF có chat template và chạy qua llama-server `b12977` trên cùng 20 ID tool, mỗi ID ba lượt. Trên lát cắt này, cả ba đạt thêm 5 điểm phần trăm so với HF. [Round-trip và checksum](../results/export.json)
+Cả ba GGUF có chat template và đạt 60/60 lượt PASS qua llama-server `b12977`. Mỗi bản tăng 5 điểm phần trăm so với HF trên cùng tập con. [Kết quả export](../results/export.json) · [SHA-256 của adapter và GGUF](../results/artifacts.json)
 
-## 5 · Điều chúng tôi chưa chắc
+## 5 · Giới hạn của phép đo
 
-Mỗi contract có 20 dev ID trong phép đo và mỗi cấu hình chỉ chạy một seed train. Prompt base được chọn theo điểm trên tập dev dùng để so sánh. HF và llama-server có thể lấy mẫu khác nhau với cùng nhiệt độ.
+Tôi chọn prompt base và so sánh trên cùng 20 task dev mỗi contract, với một seed train. Chênh lệch HF–GGUF chỉ tương ứng một task đạt thêm cả ba lượt. Hai backend có thể lấy mẫu khác nhau nên mức tăng này chưa đủ để kết luận lượng tử hoá cải thiện chất lượng.

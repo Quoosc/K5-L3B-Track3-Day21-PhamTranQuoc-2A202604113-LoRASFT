@@ -1,4 +1,3 @@
-<!-- auto --> (bước 1 tự sinh file này; viết phần nhận xét của bạn ở cuối rồi xoá dòng auto)
 # Mask audit · A-0002 · decision 3/4
 
 Người dùng: Lo lx-0260 bi tre, doi sang xe khac phu hop giup toi.
@@ -41,4 +40,4 @@ Người dùng: Lo lx-0260 bi tre, doi sang xe khac phu hop giup toi.
 
 ## Nhận xét của bạn
 
-<!-- 3–5 câu: phần nào bị loại, vì sao tool result không được tính loss, điều gì xảy ra nếu dùng mode "everything". -->
+Ở bước 3/4 của task `A-0002`, chỉ 37 trong 1.194 token (3,1%) mang loss, từ thẻ `<tool_call>` của lệnh `assign_vehicle` gán xe `XL-89` cho lô `LX-0260` đến token kết thúc `<|im_end|>`. Danh sách xe do `find_vehicles` trả về là dữ kiện để chọn xe, nên tôi loại các token đó khỏi loss để mô hình học cách ra quyết định từ kết quả truy vấn. Với mode `everything`, cả 1.194 token đều mang loss, khiến mô hình còn phải học cách sinh lại câu hỏi và kết quả của tool. Khi tách mỗi quyết định thành một dòng, prompt inference là tiền tố của dòng train nên mô hình bắt đầu sinh lệnh từ đúng ngữ cảnh mà nó đã học. Nếu render cả trajectory thành một dòng, chỉ 1 trong 4 lượt của mẫu này có tiền tố khớp.
